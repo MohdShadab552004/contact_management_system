@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.API_URL || 'http://localhost:5000';
+const API_URL = import.meta.env.API_URL || 'http://localhost:5000/api';
 
 export const fetchContacts = async (sortBy = 'createdAt', order = 'desc', signal) => {
     // If signal is passed as first or second argument (backward compatibility), handle it
@@ -8,7 +8,7 @@ export const fetchContacts = async (sortBy = 'createdAt', order = 'desc', signal
         order = 'desc';
     }
 
-    const url = new URL(`${API_URL}/contact`);
+    const url = new URL(`${API_URL}/contacts`);
     url.searchParams.append('sortBy', sortBy);
     url.searchParams.append('order', order);
 
@@ -20,7 +20,7 @@ export const fetchContacts = async (sortBy = 'createdAt', order = 'desc', signal
 };
 
 export const createContact = async (contactData, signal) => {
-    const response = await fetch(`${API_URL}/contact`, {
+    const response = await fetch(`${API_URL}/contacts`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -38,7 +38,7 @@ export const createContact = async (contactData, signal) => {
 };
 
 export const deleteContact = async (id, signal) => {
-    const response = await fetch(`${API_URL}/contact/${id}`, {
+    const response = await fetch(`${API_URL}/contacts/${id}`, {
         method: 'DELETE',
         signal
     });

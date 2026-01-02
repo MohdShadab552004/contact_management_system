@@ -1,9 +1,13 @@
 import mongoose from 'mongoose';
+import { MONGO_URI } from './env.js';
 
 const connectDB = async () => {
     try {
-        const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/contact-app');
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
+        if (!MONGO_URI) {
+            throw new Error('MONGO_URI is undefined. Check your .env file or env.js config.');
+        }
+        const conn = await mongoose.connect(MONGO_URI);
+        console.log("MongoDB Connected:", conn.connection.host);
     } catch (error) {
         console.error(`Error: ${error.message}`);
         process.exit(1);

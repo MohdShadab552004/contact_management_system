@@ -2,7 +2,7 @@
 
 A MERN (MongoDB, Express, React, Node.js) stack application for managing contacts.
 
-## 🚀 Getting Started
+##  Getting Started
 
 Follow these instructions to get the project up and running on your local machine.
 
@@ -11,7 +11,7 @@ Follow these instructions to get the project up and running on your local machin
 -   Node.js (v14+ recommended)
 -   MongoDB (Running locally or a cloud URI)
 
-### 📥 Installation
+###  Installation
 
 **1. Clone the repository** (if applicable) or navigate to the project root.
 
@@ -35,7 +35,7 @@ cd client
 npm install
 ```
 
-### ▶️ Running the Application
+###  Running the Application
 
 **Start the Backend Server:**
 In the `server` directory:
@@ -53,7 +53,7 @@ Client will start on `http://localhost:5173` (typically).
 
 ---
 
-## 📂 Folder Structure
+##  Folder Structure
 
 ```
 /
@@ -78,7 +78,7 @@ Client will start on `http://localhost:5173` (typically).
 
 ---
 
-## 📡 API Documentation
+##  API Documentation
 
 Base URL: `http://localhost:5000`
 
