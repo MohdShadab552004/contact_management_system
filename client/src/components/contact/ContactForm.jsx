@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form';
 import { useContact } from '../../hooks/useContact';
 import Input from '../ui/Input';
 import Button from '../ui/Button';
+import { countryCodes } from '../../data/countrycode';
 
 const ContactForm = ({ onContactAdded }) => {
     const { addNewContact, loading, error: globalError, successMessage, clearMessages } = useContact();
@@ -11,7 +12,11 @@ const ContactForm = ({ onContactAdded }) => {
         handleSubmit,
         reset,
         formState: { errors }
-    } = useForm();
+    } = useForm({
+        defaultValues: {
+            countryCode: '+91'
+        }
+    });
 
     const onSubmit = async (data) => {
         // Clear global messages if any
@@ -19,7 +24,13 @@ const ContactForm = ({ onContactAdded }) => {
             clearMessages();
         }
 
-        const success = await addNewContact(data);
+        const payload = {
+            ...data
+        };
+        // Ensure countryCode is sent (it's in data), phone is just the number
+        // No need to combine them anymore
+
+        const success = await addNewContact(payload);
         if (success) {
             reset();
             if (onContactAdded) onContactAdded();
@@ -66,14 +77,43 @@ const ContactForm = ({ onContactAdded }) => {
                     })}
                 />
 
-                <Input
-                    label="Phone *"
-                    id="phone"
-                    type="tel"
-                    error={errors.phone?.message}
-                    placeholder="123-456-7890"
-                    {...register('phone', { required: 'Phone is required' })}
-                />
+                <div className="flex gap-2">
+                    <div className="w-1/3">
+                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="countryCode">
+                            Code
+                        </label>
+                        <select
+                            id="countryCode"
+                            className="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline bg-white h-[42px]"
+                            {...register('countryCode')}
+                        >
+                            {countryCodes.map((country) => (
+                                <option key={country.iso} value={country.code}>
+                                    {country.code} ({country.iso})
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                    <div className="w-2/3">
+                        <Input
+                            label="Phone *"
+                            id="phone"
+                            type="tel"
+                            error={errors.phone?.message}
+                            placeholder="1234567890"
+                            {...register('phone', {
+                                required: 'Phone is required',
+                                pattern: {
+                                    value: /^[0-9]+$/,
+                                    message: 'Digits only'
+                                }
+                            })}
+                            onInput={(e) => {
+                                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                            }}
+                        />
+                    </div>
+                </div>
 
                 <div>
                     <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="message">

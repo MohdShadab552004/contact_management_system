@@ -3,6 +3,7 @@ import { z } from 'zod';
 const contactSchema = z.object({
     name: z.string().min(1, 'Name is required').trim(),
     email: z.string().email('Invalid email address').trim().toLowerCase(),
+    countryCode: z.string().default('+91'),
     phone: z.string().min(1, 'Phone number is required').trim(),
     message: z.string().optional()
 });

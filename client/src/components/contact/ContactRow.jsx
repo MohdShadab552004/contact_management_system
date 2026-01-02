@@ -10,7 +10,7 @@ const ContactRow = ({ contact, onDelete }) => {
                 <p className="text-gray-900 whitespace-no-wrap">{contact.email}</p>
             </td>
             <td className="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                <p className="text-gray-900 whitespace-no-wrap">{contact.phone}</p>
+                <p className="text-gray-900 whitespace-no-wrap">{contact.countryCode} {contact.phone}</p>
             </td>
             <td className="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                 <p className="text-gray-900 whitespace-no-wrap max-w-xs truncate">{contact.message || '-'}</p>

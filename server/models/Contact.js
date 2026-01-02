@@ -13,6 +13,12 @@ const contactSchema = new mongoose.Schema({
         trim: true,
         lowercase: true
     },
+    countryCode: {
+        type: String,
+        required: true,
+        default: '+91',
+        trim: true
+    },
     phone: {
         type: String,
         required: [true, 'Phone number is required'],
