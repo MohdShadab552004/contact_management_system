@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.API_URL || 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export const fetchContacts = async (sortBy = 'createdAt', order = 'desc', signal) => {
     // If signal is passed as first or second argument (backward compatibility), handle it
